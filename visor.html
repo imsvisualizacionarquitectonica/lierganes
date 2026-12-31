@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<title>Modelo 3D · Vivienda en Liérganes</title>
+<link rel="stylesheet" href="css/visor.css">
+</head>
+<body>
+<h1 class="solo">Modelo 3D de la vivienda en Liérganes</h1>
+<canvas id="c" tabindex="0" aria-label="Modelo 3D de la casa. Usa los botones de abajo para cambiar de vista."></canvas>
+<div id="velo"></div>
+<a class="volver" href="index.html">←&nbsp;<span>Volver al proyecto</span></a>
+<div class="modo" role="group" aria-label="Aspecto"><button type="button" data-modo="gris" aria-pressed="true">Maqueta</button><button type="button" data-modo="color" aria-pressed="false">Materiales</button></div>
+<p id="donde" role="status" hidden></p>
+<p id="estado" role="status">Cargando el modelo…</p>
+<div id="andar" hidden><button type="button" data-andar="adelante" aria-label="Avanzar">▲</button><button type="button" data-andar="izq" aria-label="Girar a la izquierda">◀</button><button type="button" data-andar="atras" aria-label="Retroceder">▼</button><button type="button" data-andar="der" aria-label="Girar a la derecha">▶</button></div>
+<div id="estancias" hidden></div>
+<div class="pie"><p id="ayuda"></p>
+<div id="guia" hidden><span id="paso"></span><button type="button" id="gAnt" aria-label="Estancia anterior">←</button><button type="button" id="gPausa">Pausa</button><button type="button" id="gSig" aria-label="Estancia siguiente">→</button></div>
+<nav class="barra" aria-label="Vistas"><button type="button" data-vista="exterior" aria-pressed="true">Inicio</button><button type="button" data-vista="baja" aria-pressed="false">Planta baja</button><button type="button" data-vista="primera" aria-pressed="false">Planta primera</button><button type="button" data-vista="desvan" aria-pressed="false">Bajocubierta</button><button type="button" id="bEstancias" aria-expanded="false">Estancias</button><button type="button" id="bRecorrido" aria-pressed="false">Recorrido</button></nav></div>
+<script type="module" src="js/visor.js"></script>
+</body></html>

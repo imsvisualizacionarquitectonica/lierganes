@@ -34,9 +34,9 @@ const VISTAS = {
   desvan: { ojo: V(-7, 24, 21), mira: V(4.6, 8.0, BC), oculta: ['CUB'] } };
 /* nombre, planta (0, 1; 2 = exterior), ojo, mira */
 const ESTANCIAS = [
-  ['Patio', 2, [8.7, 17.2], [1.0, 15.4], -0.05], ['Entrada', 0, [3.0, 6.6], [1.3, 4.2]], ['Salón', 0, [5.0, 13.2], [1.6, 9.6]], ['Junto a la estufa', 0, [4.7, 9.3], [8.2, 12.4]], ['Cocina comedor', 0, [1.3, 2.25], [7.6, 2.2]], ['Gabinete', 0, [6.6, 7.9], [8.1, 4.6]], ['Aseo', 0, [5.1, 4.25], [5.1, 6.9]],
+  ['Patio', 2, [8.7, 17.2], [1.0, 15.4], -0.05], ['Entrada', 0, [3.0, 6.6], [1.3, 4.2]], ['Salón', 0, [5.0, 13.2], [1.6, 9.6]], ['Junto a la estufa', 0, [4.7, 9.3], [8.2, 12.4]], ['Cocina comedor', 0, [1.3, 2.25], [7.6, 2.2]], ['Despacho', 0, [6.6, 7.9], [8.1, 4.6]], ['Aseo', 0, [5.1, 4.25], [5.1, 6.9]],
   ['Distribuidor', 1, [4.7, 6.7], [4.72, 13.0]], ['Suite', 1, [4.7, 3.55], [1.9, 1.3]], ['Dormitorio 1', 1, [3.0, 5.72], [.9, 5.55]], ['Dormitorio 2', 1, [3.05, 9.0], [.9, 8.9]], ['Dormitorio 3', 1, [3.0, 12.2], [.9, 12.2]], ['Dormitorio 4', 1, [6.0, 12.35], [8.5, 12.15]], ['Baño', 1, [6.1, 8.0], [7.9, 7.0]], ['Balcón', 1, [7.3, 14.45], [.8, 15.6]]];
-const GUIA = ['Entrada', 'Salón', 'Junto a la estufa', 'Cocina comedor', 'Gabinete', 'Distribuidor', 'Suite', 'Dormitorio 2', 'Baño', 'Balcón', 'Patio'];
+const GUIA = ['Entrada', 'Salón', 'Junto a la estufa', 'Cocina comedor', 'Despacho', 'Distribuidor', 'Suite', 'Dormitorio 2', 'Baño', 'Balcón', 'Patio'];
 
 const grupos = {}, mallas = []; let paseo = null, gris = true, modo = 'orbita', planta = 0, giro = 0, alza = 0, pinta = 3, pos = { x: 4, y: 12 }, vuelo = null, maqueta = null, actual = null;
 const pide = (n = 2) => { pinta = Math.max(pinta, n); };

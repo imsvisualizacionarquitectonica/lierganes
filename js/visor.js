@@ -6,6 +6,7 @@ import { crearMaqueta } from './maqueta.js';
 
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s), lienzo = $('#c');
 const calma = matchMedia('(prefers-reduced-motion: reduce)').matches, tactil = matchMedia('(pointer: coarse)').matches;
+if (!document.createElement('canvas').getContext('webgl2')) { $('#estado').textContent = 'Este navegador no puede mostrar el modelo 3D. Prueba con Chrome, Edge, Safari o Firefox actualizados.'; throw new Error('Sin WebGL 2'); }
 const ren = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: 'high-performance' });
 ren.setPixelRatio(Math.min(devicePixelRatio, tactil ? 1.5 : 1.75));
 ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFSoftShadowMap; ren.shadowMap.autoUpdate = false;
@@ -141,7 +142,7 @@ async function empieza() {
     if (k.startsWith('orto_')) { const n = k.slice(5); const mp = textura(`tex/orto-${n}.webp`, true, false); m = n === 'lejos' ? new THREE.MeshBasicMaterial({ map: mp }) : new THREE.MeshStandardMaterial({ map: mp, roughness: 1, color: '#c9c9c2', envMapIntensity: 0.35 }); m.map.flipY = false; }
     else if (k.startsWith('FLhoja')) { hoja ??= textura('tex/hoja.webp'); m = new THREE.MeshStandardMaterial({ map: hoja, alphaTest: 0.42, side: THREE.DoubleSide, roughness: 0.85, color: HOJA[k.slice(7)], envMapIntensity: 0.5 }); }
     else if (PLANTA[k]) m = new THREE.MeshStandardMaterial({ color: PLANTA[k], roughness: 0.9, side: THREE.DoubleSide, envMapIntensity: 0.5 });
-    else if (k === 'vidrio') m = new THREE.MeshPhysicalMaterial({ color: '#dfe9e8', roughness: 0.03, transparent: true, opacity: 0.14, depthWrite: false, side: THREE.DoubleSide });
+    else if (k === 'vidrio') m = new THREE.MeshPhysicalMaterial({ color: '#dfe9e8', roughness: 0.03, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide });
     else {
       const a = A[k] || { c: '#cccccc', r: 0.9, m: 0 }; m = new THREE.MeshStandardMaterial({ roughness: a.r, metalness: a.m ? 0.85 : 0, side: THREE.DoubleSide }); if (a.t) m.map = textura(`tex/${k}.webp`); else m.color.set(a.c); if (k.startsWith('teja')) m.color.set('#b3a59c');
       if (a.n) { NO[a.n] ??= textura(`tex/${a.n}-n.webp`, false); m.normalMap = NO[a.n]; m.normalScale.set(a.ns, a.ns); }

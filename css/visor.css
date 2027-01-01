@@ -13,6 +13,7 @@ button[aria-pressed=true],button[aria-expanded=true]{background:var(--pizarra);b
 .volver{position:fixed;top:12px;left:12px}
 .modo{position:fixed;top:12px;right:12px;display:flex}
 .modo button:first-child{border-radius:3px 0 0 3px;border-right:0}.modo button:last-child{border-radius:0 3px 3px 0}
+.opc{position:fixed;top:64px;right:12px;display:flex}.opc button:first-child{border-radius:3px 0 0 3px;border-right:0}.opc button:last-child{border-radius:0 3px 3px 0}
 .pie{position:fixed;left:0;right:0;bottom:12px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
 .pie>*{pointer-events:auto}
 .barra,#guia{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:calc(100vw - 16px)}
@@ -30,6 +31,6 @@ button[aria-pressed=true],button[aria-expanded=true]{background:var(--pizarra);b
 #andar button{height:48px;padding:0}
 #andar button:nth-child(1){grid-area:a}#andar button:nth-child(2){grid-area:i}#andar button:nth-child(3){grid-area:b}#andar button:nth-child(4){grid-area:d}
 #velo{position:fixed;inset:0;background:#dcdfe0;opacity:0;transition:opacity .24s;pointer-events:none}#velo.on{opacity:1}
-@media(max-width:700px){.barra button{padding:0 11px;font-size:14px}#ayuda{display:none}#donde{top:64px}#andar{bottom:176px}#estancias{bottom:170px}.volver span{display:none}}
+@media(max-width:700px){.barra button{padding:0 11px;font-size:14px}#ayuda{display:none}#donde{top:116px}#andar{bottom:176px}#estancias{bottom:170px}.volver span{display:none}}
 @media(max-height:480px){#andar{bottom:70px}#ayuda{display:none}}
 @media(prefers-reduced-motion:reduce){#velo{transition:none}}

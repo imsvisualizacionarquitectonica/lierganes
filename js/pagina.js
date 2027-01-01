@@ -9,7 +9,7 @@
   }));
   $$('#comparador [data-p]').forEach(b => b.addEventListener('click', () => {
     $$('#comparador [data-p]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); const p = b.dataset.p, n = b.textContent;
-    for (const [id, pre, t] of [['#cAct', 'actual', 'estado actual'], ['#cPro', 'propuesta', 'propuesta']]) { const i = $(id); i.src = `planos-svg/${pre}-${p}.svg`; i.alt = `${n}, ${t}`; i.parentElement.dataset.plano = i.getAttribute('src'); }
+    for (const [id, pre, t] of [['#cAct', 'actual', 'estado actual'], ['#cPro', 'propuesta', 'propuesta']]) { const i = $(id); i.src = `planos-svg/${pre}-${pre === 'propuesta' && b.dataset.pro || p}.svg`; i.alt = `${n}, ${t}`; i.parentElement.dataset.plano = i.getAttribute('src'); }
   }));
   const caja = $('#caja'), img = $('#cImg'), lona = $('.lona'); let lista = [], n = 0, z = 1, m = 'render';
   const encaja = () => { if (!img.naturalWidth) return; const r = img.naturalWidth / img.naturalHeight, w = lona.clientWidth, h = lona.clientHeight, a = Math.min(w, h * r) * z, cx = (lona.scrollLeft + w / 2) / Math.max(1, lona.scrollWidth), cy = (lona.scrollTop + h / 2) / Math.max(1, lona.scrollHeight); img.style.width = a + 'px'; lona.scrollLeft = cx * lona.scrollWidth - w / 2; lona.scrollTop = cy * lona.scrollHeight - h / 2; };

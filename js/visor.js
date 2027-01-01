@@ -33,10 +33,14 @@ const VISTAS = {
   primera: { ojo: V(-6.5, 23.5, 22.5), mira: V(4.6, 9.0, P1), oculta: ['CUB', 'BC'] },
   desvan: { ojo: V(-7, 24, 21), mira: V(4.6, 8.0, BC), oculta: ['CUB'] } };
 /* nombre, planta (0, 1; 2 = exterior), ojo, mira */
-const ESTANCIAS = [
-  ['Patio', 2, [8.7, 17.2], [1.0, 15.4], -0.05], ['Entrada', 0, [3.0, 6.6], [1.3, 4.2]], ['Salón', 0, [5.0, 13.2], [1.6, 9.6]], ['Junto a la estufa', 0, [4.7, 9.3], [8.2, 12.4]], ['Cocina comedor', 0, [1.3, 2.25], [7.6, 2.2]], ['Despacho', 0, [6.6, 7.9], [8.1, 4.6]], ['Aseo', 0, [5.1, 4.25], [5.1, 6.9]],
-  ['Distribuidor', 1, [4.65, 5.2], [4.65, 13.0]], ['Dormitorio 1', 1, [4.0, 3.45], [1.6, 1.2]], ['Dormitorio 2', 1, [5.2, 3.4], [7.6, 1.0]], ['Dormitorio 3', 1, [2.9, 4.6], [1.2, 6.8]], ['Baño 1', 1, [5.95, 5.65], [7.6, 4.85], -0.32], ['Baño 2', 1, [6.3, 7.0], [8.3, 6.75], -0.25], ['Estudio', 1, [3.2, 8.3], [1.0, 8.9]], ['Sala de estar', 1, [4.5, 13.3], [1.4, 11.2]], ['Dormitorio 4', 1, [6.15, 11.7], [8.3, 12.7]], ['Balcón', 1, [7.3, 14.45], [.8, 15.6]]];
-const GUIA = ['Entrada', 'Salón', 'Junto a la estufa', 'Cocina comedor', 'Despacho', 'Distribuidor', 'Dormitorio 1', 'Baño 1', 'Estudio', 'Sala de estar', 'Balcón', 'Patio'];
+let ESTANCIAS = []; const COMUNES = [
+  ['Patio', 2, [8.7, 17.2], [1.0, 15.4], -0.05],   ['Distribuidor', 1, [4.65, 5.2], [4.65, 13.0]], ['Escalera a la buhardilla', 1, [4.5, 9.95], [7.2, 9.8]], ['Dormitorio 1', 1, [4.0, 3.45], [1.6, 1.2]], ['Dormitorio 2', 1, [5.2, 3.4], [7.6, 1.0]], ['Dormitorio 3', 1, [2.9, 4.6], [1.2, 6.8]], ['Baño 1', 1, [5.95, 5.65], [7.6, 4.85], -0.32], ['Baño 2', 1, [6.3, 7.0], [8.3, 6.75], -0.25], ['Estudio', 1, [3.2, 8.3], [1.0, 8.9]], ['Sala de estar', 1, [4.5, 13.3], [1.4, 11.2]], ['Dormitorio 4', 1, [6.15, 11.7], [8.3, 12.7]], ['Balcón', 1, [7.3, 14.45], [.8, 15.6]]];
+const BAJA = {
+  a: [['Entrada', 0, [3.0, 6.6], [1.3, 4.2]], ['Salón', 0, [5.0, 13.2], [1.6, 9.6]], ['Junto a la estufa', 0, [4.7, 9.3], [8.2, 12.4]], ['Cocina comedor', 0, [1.3, 2.25], [7.6, 2.2]], ['Despacho', 0, [6.6, 7.9], [8.1, 4.6]], ['Aseo', 0, [5.1, 4.25], [5.1, 6.9]]],
+  b: [['Entrada', 0, [4.5, 4.6], [1.6, 7.9]], ['Salón', 0, [1.25, 5.9], [3.0, 1.4]], ['Segundo estar', 0, [4.9, 3.3], [8.3, 1.75]], ['Mesa redonda', 0, [4.6, 6.2], [7.7, 5.1]], ['Comedor', 0, [4.9, 8.3], [1.5, 11.3]], ['Cocina', 0, [6.4, 10.9], [8.5, 12.5]], ['Aseo', 0, [6.5, 7.5], [8.4, 7.7], -0.2]] };
+const ARRIBA = ['Distribuidor', 'Escalera a la buhardilla', 'Dormitorio 1', 'Baño 1', 'Estudio', 'Sala de estar', 'Balcón', 'Patio'];
+const RUTAS = { a: ['Entrada', 'Salón', 'Junto a la estufa', 'Cocina comedor', 'Despacho', ...ARRIBA], b: ['Entrada', 'Salón', 'Comedor', 'Cocina', ...ARRIBA] };
+let GUIA = [], opcion = 'b';
 
 const grupos = {}, mallas = []; let paseo = null, gris = true, modo = 'orbita', planta = 0, giro = 0, alza = 0, pinta = 3, pos = { x: 4, y: 12 }, vuelo = null, maqueta = null, actual = null;
 const pide = (n = 2) => { pinta = Math.max(pinta, n); };
@@ -66,7 +70,8 @@ function andar(ad, la, l = 0.075) {
 const alto = () => planta === 1 ? P1 : planta === 2 ? -0.05 : 0;
 
 /* ---------- vistas ---------- */
-function capas(oculta) { for (const [g, l] of Object.entries(grupos)) l.forEach(m => { m.visible = !oculta.includes(g); }); }
+function capas(oculta) { for (const [g, l] of Object.entries(grupos)) l.forEach(m => { m.visible = !oculta.includes(g) && (!m.userData.op || m.userData.op === opcion); }); ocultas = oculta; }
+let ocultas = []; const pisos = {};
 function marca(v) { $$('[data-vista]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vista === v))); }
 const suave = t => t * t * (3 - 2 * t);
 function vista(v, ya) {
@@ -112,7 +117,7 @@ addEventListener('keyup', e => teclas.delete(e.key.length === 1 ? e.key.toLowerC
 $$('[data-andar]').forEach(b => { const k = { adelante: 'w', atras: 's', izq: 'ArrowLeft', der: 'ArrowRight' }[b.dataset.andar], fuera = () => teclas.delete(k); b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); vuelo = null; clearTimeout(espera); teclas.add(k); pide(); }); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => b.addEventListener(n, fuera)); b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); teclas.add(k); pide(); } }); b.addEventListener('keyup', fuera); });
 $$('[data-vista]').forEach(b => b.addEventListener('click', () => vista(b.dataset.vista)));
 $('#bEstancias').addEventListener('click', e => { const l = $('#estancias'); l.hidden = !l.hidden; e.currentTarget.setAttribute('aria-expanded', String(!l.hidden)); if (!l.hidden) l.querySelector('button').focus(); });
-for (const [t, p] of [['Planta baja', 0], ['Planta primera', 1], ['Exterior', 2]]) { const h = document.createElement('p'); h.textContent = t; $('#estancias').append(h); ESTANCIAS.filter(e => e[1] === p).forEach(e => { const b = document.createElement('button'); b.type = 'button'; b.textContent = e[0]; b.addEventListener('click', () => { paraGuia(); entra(e); }); $('#estancias').append(b); }); }
+const lista = () => { $('#estancias').textContent = ''; for (const [t, p] of [['Planta baja', 0], ['Planta primera', 1], ['Exterior', 2]]) { const h = document.createElement('p'); h.textContent = t; $('#estancias').append(h); ESTANCIAS.filter(e => e[1] === p).forEach(e => { const b = document.createElement('button'); b.type = 'button'; b.textContent = e[0]; b.addEventListener('click', () => { paraGuia(); entra(e); }); $('#estancias').append(b); }); } };
 function acabado(g) { gris = g; $$('[data-modo]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.modo === 'gris') === g))); pide(); try { localStorage.setItem('lierganes-modo', g ? 'gris' : 'color'); } catch { /* sin memoria */ } }
 $$('[data-modo]').forEach(b => b.addEventListener('click', () => acabado(b.dataset.modo === 'gris')));
 
@@ -135,7 +140,7 @@ const tl = new THREE.TextureLoader(), an = Math.min(8, ren.capabilities.getMaxAn
 function textura(u, color = true, rep = true) { const t = tl.load(u, () => pide(2)); if (color) t.colorSpace = THREE.SRGBColorSpace; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = an; t.flipY = false; return t; }
 const HOJA = { roble: '#a5b973', castano: '#b8c67c', manzano: '#a3b878', hort: '#86a262', boj: '#6f8a55' }, PLANTA = { FLflor: '#a9b6d3', FLgram: '#b3a971', FLhele: '#7e9b4c', FLlav: '#8b987a', FLlavf: '#8573b3' };
 async function empieza() {
-  const [A, P, F] = await Promise.all([lee('js/acabados.json'), lee('js/paseo.json'), lee('js/plantas.json')]); paseo = abreMapa(P);
+  const [A, F] = await Promise.all([lee('js/acabados.json'), lee('js/plantas.json')]), h = new URLSearchParams(location.hash.slice(1));
   const MA = {}, NO = {}; let hoja = null;
   const material = k => {
     if (MA[k]) return MA[k]; let m;
@@ -154,7 +159,13 @@ async function empieza() {
   const carga = (u, avisa) => new Promise((ok, mal) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(u, ok, e => { if (avisa && e.total) barra.textContent = `Cargando el modelo… ${Math.min(99, Math.round(e.loaded / e.total * 100))} %`; }, mal));
   const [g, g2] = await Promise.all([carga('modelo/casa.glb', true), carga('modelo/terreno.glb')]); g.scene.add(...[...g2.scene.children]);
   const limpio = n => n.replace(/\.\d+$/, ''), proto = {}; g.scene.updateMatrixWorld(true);
-  g.scene.traverse(o => { if (!o.isMesh) return; let n = o; while (n && !/__/.test(n.name)) n = n.parent; if (!n) return; const k = n.name.split('__'); if (k[0] === 'FL') { (proto[k[1]] ??= []).push([o, limpio(o.material.name)]); return; } o.material = material(limpio(o.material.name || k[1])); const t = k[1]; o.castShadow = !/orto|vidrio/.test(t); o.receiveShadow = true; (grupos[k[0]] ??= []).push(o); mallas.push(o); });
+  const reparte = (raiz, op) => raiz.traverse(o => { if (!o.isMesh) return; let n = o; while (n && !/__/.test(n.name)) n = n.parent; if (!n) return; const k = n.name.split('__'); if (k[0] === 'FL') { (proto[k[1]] ??= []).push([o, limpio(o.material.name)]); return; } o.material = material(limpio(o.material.name || k[1])); const t = k[1]; o.castShadow = !/orto|vidrio/.test(t); o.receiveShadow = true; (grupos[k[0]] ??= []).push(o); mallas.push(o); if (op) o.userData.op = op; }); reparte(g.scene);
+  const abreOpcion = async op => {   // cada planta baja se descarga la primera vez que se elige
+    pisos[op] ??= Promise.all([carga(`modelo/pb-${op}.glb`), lee(`js/paseo-${op}.json`)]).then(([x, m]) => { x.scene.updateMatrixWorld(true); reparte(x.scene, op); escena.add(x.scene); return abreMapa(m); });
+    const m = await pisos[op]; opcion = op; paseo = m; ESTANCIAS = [...BAJA[op], ...COMUNES]; GUIA = RUTAS[op]; lista(); $$('[data-op]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.op === op))); capas(ocultas); sombras();
+  };
+  $$('[data-op]').forEach(b => b.addEventListener('click', async () => { if (b.dataset.op === opcion) return; paraGuia(); const dentro = modo === 'dentro' && planta === 0; try { await abreOpcion(b.dataset.op); if (dentro) { planta = -1; entra(ESTANCIAS.find(e => e[0] === 'Salón')); } else if (modo === 'orbita') vista('baja'); } catch (e) { console.error(e); delete pisos[b.dataset.op]; dice('No se ha podido cargar esa opción'); } }));
+  await abreOpcion(h.get('planta') === 'a' ? 'a' : 'b');
   Object.values(proto).flat().forEach(([o]) => o.removeFromParent());
   const mt = new THREE.Matrix4(), q = new THREE.Quaternion(), eje = new THREE.Vector3(0, 1, 0), pv = new THREE.Vector3(), es = new THREE.Vector3(), tono = new THREE.Color();
   for (const [k, l] of Object.entries(F)) for (const [o, mn] of proto[k] || []) {
@@ -164,7 +175,7 @@ async function empieza() {
   }
   escena.add(g.scene); maqueta = crearMaqueta(THREE, ren); let m0 = 'gris'; try { m0 = localStorage.getItem('lierganes-modo') || 'gris'; } catch { /* sin memoria */ }
   acabado(m0 !== 'color'); barra.hidden = true; document.body.dataset.listo = '1'; medir();
-  const h = new URLSearchParams(location.hash.slice(1)); if (h.get('modo')) acabado(h.get('modo') === 'gris'); const e = ESTANCIAS.find(x => x[0] === h.get('estancia'));
+  if (h.get('modo')) acabado(h.get('modo') === 'gris'); const e = ESTANCIAS.find(x => x[0] === h.get('estancia'));
   vista(VISTAS[h.get('vista')] ? h.get('vista') : 'exterior', true); if (e) entra(e); else if (h.has('recorrido')) $('#bRecorrido').click();
 }
 medir();

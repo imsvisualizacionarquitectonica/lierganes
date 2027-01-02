@@ -37,9 +37,10 @@ let ESTANCIAS = []; const COMUNES = [
   ['Patio', 2, [8.7, 17.2], [1.0, 15.4], -0.05],   ['Distribuidor', 1, [4.65, 5.2], [4.65, 13.0]], ['Escalera a la buhardilla', 1, [4.5, 9.95], [7.2, 9.8]], ['Dormitorio 1', 1, [4.0, 3.45], [1.6, 1.2]], ['Dormitorio 2', 1, [5.2, 3.4], [7.6, 1.0]], ['Dormitorio 3', 1, [2.9, 4.6], [1.2, 6.8]], ['Baño 1', 1, [5.95, 5.65], [7.6, 4.85], -0.32], ['Baño 2', 1, [6.3, 7.0], [8.3, 6.75], -0.25], ['Estudio', 1, [3.2, 8.3], [1.0, 8.9]], ['Sala de estar', 1, [4.5, 13.3], [1.4, 11.2]], ['Dormitorio 4', 1, [6.15, 11.7], [8.3, 12.7]], ['Balcón', 1, [7.3, 14.45], [.8, 15.6]]];
 const BAJA = {
   a: [['Entrada', 0, [3.0, 6.6], [1.3, 4.2]], ['Salón', 0, [5.0, 13.2], [1.6, 9.6]], ['Junto a la estufa', 0, [4.7, 9.3], [8.2, 12.4]], ['Cocina comedor', 0, [1.3, 2.25], [7.6, 2.2]], ['Despacho', 0, [6.6, 7.9], [8.1, 4.6]], ['Aseo', 0, [5.1, 4.25], [5.1, 6.9]]],
-  b: [['Entrada', 0, [4.5, 4.6], [1.6, 7.9]], ['Salón', 0, [1.25, 5.9], [3.0, 1.4]], ['Segundo estar', 0, [4.9, 3.3], [8.3, 1.75]], ['Mesa redonda', 0, [4.6, 6.2], [7.7, 5.1]], ['Comedor', 0, [4.9, 8.3], [1.5, 11.3]], ['Cocina', 0, [6.4, 10.9], [8.5, 12.5]], ['Aseo', 0, [6.5, 7.5], [8.4, 7.7], -0.2]] };
+  b: [['Entrada', 0, [4.5, 4.6], [1.6, 7.9]], ['Salón', 0, [1.25, 5.9], [3.0, 1.4]], ['Segundo estar', 0, [4.9, 3.3], [8.3, 1.75]], ['Mesa redonda', 0, [4.6, 6.2], [7.7, 5.1]], ['Comedor', 0, [4.9, 8.3], [1.5, 11.3]], ['Cocina', 0, [6.4, 10.9], [8.5, 12.5]], ['Aseo', 0, [6.5, 7.5], [8.4, 7.7], -0.2]],
+  c: [['Entrada', 0, [4.5, 5.5], [1.6, 7.3]], ['Cocina', 0, [5.35, 1.75], [8.3, 5.0]], ['Sala de estar pequeña', 0, [4.5, 2.95], [1.9, 1.3]], ['Baño', 0, [3.0, 4.35], [1.0, 3.6], -0.2], ['Almacén y lavandería', 0, [6.2, 7.1], [8.4, 6.6]], ['Comedor', 0, [4.6, 8.1], [1.6, 10.7]], ['Salón', 0, [3.7, 11.0], [7.6, 12.7]]] };
 const ARRIBA = ['Distribuidor', 'Escalera a la buhardilla', 'Dormitorio 1', 'Baño 1', 'Estudio', 'Sala de estar', 'Balcón', 'Patio'];
-const RUTAS = { a: ['Entrada', 'Salón', 'Junto a la estufa', 'Cocina comedor', 'Despacho', ...ARRIBA], b: ['Entrada', 'Salón', 'Comedor', 'Cocina', ...ARRIBA] };
+const RUTAS = { a: ['Entrada', 'Salón', 'Junto a la estufa', 'Cocina comedor', 'Despacho', ...ARRIBA], b: ['Entrada', 'Salón', 'Comedor', 'Cocina', ...ARRIBA], c: ['Entrada', 'Cocina', 'Sala de estar pequeña', 'Comedor', 'Salón', ...ARRIBA] };
 let GUIA = [], opcion = 'b';
 
 const grupos = {}, mallas = []; let paseo = null, gris = true, modo = 'orbita', planta = 0, giro = 0, alza = 0, pinta = 3, pos = { x: 4, y: 12 }, vuelo = null, maqueta = null, actual = null;
@@ -165,7 +166,7 @@ async function empieza() {
     const m = await pisos[op]; opcion = op; paseo = m; ESTANCIAS = [...BAJA[op], ...COMUNES]; GUIA = RUTAS[op]; lista(); $$('[data-op]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.op === op))); capas(ocultas); sombras();
   };
   $$('[data-op]').forEach(b => b.addEventListener('click', async () => { if (b.dataset.op === opcion) return; paraGuia(); const dentro = modo === 'dentro' && planta === 0; try { await abreOpcion(b.dataset.op); if (dentro) { planta = -1; entra(ESTANCIAS.find(e => e[0] === 'Salón')); } else if (modo === 'orbita') vista('baja'); } catch (e) { console.error(e); delete pisos[b.dataset.op]; dice('No se ha podido cargar esa opción'); } }));
-  await abreOpcion(h.get('planta') === 'a' ? 'a' : 'b');
+  await abreOpcion(['a', 'c'].includes(h.get('planta')) ? h.get('planta') : 'b');
   Object.values(proto).flat().forEach(([o]) => o.removeFromParent());
   const mt = new THREE.Matrix4(), q = new THREE.Quaternion(), eje = new THREE.Vector3(0, 1, 0), pv = new THREE.Vector3(), es = new THREE.Vector3(), tono = new THREE.Color();
   for (const [k, l] of Object.entries(F)) for (const [o, mn] of proto[k] || []) {
